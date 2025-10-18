@@ -1,5 +1,5 @@
 {
-  "name": "@nandi/dither-wasm",
+  "name": "@nandithebull/dither-wasm",
   "version": "0.1.0",
   "description": "Floyd–Steinberg image dithering compiled to WebAssembly with a JS-friendly API.",
   "type": "module",
