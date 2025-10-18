@@ -1,0 +1,39 @@
+{
+  "name": "@nandi/dither-wasm",
+  "version": "0.1.0",
+  "description": "Floyd–Steinberg image dithering compiled to WebAssembly with a JS-friendly API.",
+  "type": "module",
+  "main": "pkg/foo.js",
+  "module": "pkg/foo.js",
+  "types": "pkg/foo.d.ts",
+  "exports": {
+    ".": {
+      "import": "./pkg/foo.js",
+      "types": "./pkg/foo.d.ts"
+    }
+  },
+  "files": [
+    "pkg/foo.js",
+    "pkg/foo_bg.wasm",
+    "pkg/foo.d.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "wasm-pack build --target bundler --out-dir pkg --release ../",
+    "build:web": "wasm-pack build --target web --out-dir ../web/pkg --release ../",
+    "clean": "rm -rf pkg"
+  },
+  "keywords": [
+    "dither",
+    "wasm",
+    "rust",
+    "image",
+    "floyd-steinberg"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://example.com/your/repo.git"
+  }
+}

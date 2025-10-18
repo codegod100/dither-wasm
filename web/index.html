@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wasm Dithering Demo</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            margin: 1.5rem;
+            background: #f5f5f5;
+        }
+        header {
+            margin-bottom: 1rem;
+        }
+        main {
+            display: grid;
+            gap: 1.5rem;
+            max-width: 960px;
+        }
+        canvas {
+            max-width: 100%;
+            border: 1px solid #ccc;
+            background: #fff;
+        }
+        fieldset {
+            border: 1px solid #ccc;
+            padding: 1rem;
+            background: #fff;
+        }
+        label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        label span {
+            flex: 1;
+        }
+        input[type="range"] {
+            width: 220px;
+        }
+        #status {
+            font-size: 0.9rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Floyd–Steinberg Dithering (Rust → WebAssembly)</h1>
+        <p>Load an image, tweak the options, then let the Rust core convert it to a 1-bit grayscale image in the browser.</p>
+    </header>
+    <main>
+        <section>
+            <input type="file" id="file-input" accept="image/*">
+            <button id="dither-btn" disabled>Dither Image</button>
+            <div id="status">Waiting for wasm to load…</div>
+        </section>
+        <fieldset>
+            <legend>Dithering Options</legend>
+            <label>
+                <span>Gamma: <output id="gamma-value">1.8</output></span>
+                <input type="range" id="gamma" min="0.8" max="3.0" step="0.05" value="1.8">
+            </label>
+            <label>
+                <span>Threshold: <output id="threshold-value">0.60</output></span>
+                <input type="range" id="threshold" min="0.30" max="0.80" step="0.01" value="0.60">
+            </label>
+            <label>
+                <span>Diffusion Strength: <output id="diffusion-value">0.75</output></span>
+                <input type="range" id="diffusion" min="0.20" max="1.00" step="0.05" value="0.75">
+            </label>
+            <label>
+                <span>Shadow Lift: <output id="shadow-value">0.35</output></span>
+                <input type="range" id="shadow" min="0.00" max="0.80" step="0.05" value="0.35">
+            </label>
+            <label>
+                <span>Serpentine Scan</span>
+                <input type="checkbox" id="serpentine" checked>
+            </label>
+        </fieldset>
+        <section>
+            <h2>Preview</h2>
+            <canvas id="input-canvas" width="0" height="0"></canvas>
+            <canvas id="output-canvas" width="0" height="0"></canvas>
+        </section>
+    </main>
+    <script type="module" src="./main.js"></script>
+</body>
+</html>
